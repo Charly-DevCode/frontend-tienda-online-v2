@@ -83,4 +83,6 @@
   --toast-warning-accent: var(--color-warning);
   --toast-error-accent: var(--color-error);
   --toast-info-accent: var(--color-info);
+
+  --link-text: var(--color-sea);
 }

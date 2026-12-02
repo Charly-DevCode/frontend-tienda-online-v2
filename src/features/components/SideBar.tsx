@@ -4,20 +4,20 @@ import { getPermissionsByRole } from '@/features/utils/routeUtils';
 import type { RoleUser } from '@/features/interfaces/user.base.dto';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faCircleUser, 
-  faUserGear 
+import {
+  faCircleUser,
+  faUserGear
 } from '@fortawesome/free-solid-svg-icons';
 
 import '@/features/styles/sidebar.css';
 
 
 interface SidebarProps {
-  role: RoleUser;  
+  role: RoleUser;
 }
 
 export const SideBar = ({ role }: SidebarProps) => {
-  const isClient = role==='client'  
+  const isClient = role === 'client'
   const brandIcon = isClient ? faCircleUser : faUserGear;
   const brandText = isClient ? 'Menú de usuario' : 'Panel Administrativo';
   const variant = isClient ? 'ACCOUNT' : 'DASHBOARD';
@@ -47,11 +47,11 @@ export const SideBar = ({ role }: SidebarProps) => {
               >
                 {perm.icon && (
                   <FontAwesomeIcon
-                    className='sidebar__icon'
+                    className="sidebar__icon"
                     icon={perm.icon}
                   />
                 )}
-                <span className='sidebar__label'>{perm.name}</span>
+                <span className="sidebar__label">{perm.name}</span>
               </NavLink>
             </li>
           ))}
@@ -60,7 +60,3 @@ export const SideBar = ({ role }: SidebarProps) => {
     </aside>
   );
 };
-
-// const routes = getPermissionsByRole(userRole);
-
-// <SideBar permissions={routes} typeSide='DASHBOARD' />

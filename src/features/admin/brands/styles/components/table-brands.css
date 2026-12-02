@@ -1,0 +1,59 @@
+/* BLOQUE PRINCIPAL */
+.table-brands {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border);
+  margin-top: 1.5rem;
+}
+
+.table-brands__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+/* ELEMENTOS */
+.table-brands__header {
+  background-color: var(--bg-main);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.table-brands__th {
+  padding: 14px 16px;
+  font-weight: 600;
+  color: var(--text-title);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.table-brands__row {
+  transition: background-color 0.15s ease-in-out;
+}
+
+.table-brands__row:hover {
+  background-color: rgba(168, 196, 236, 0.1);
+}
+
+.table-brands__cell {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table-brands__link {
+  color: var(--text-title);
+  font-weight: 500;
+  text-decoration: underline; /* Subrayado permanente o puedes usar underline solo en hover */
+  cursor: pointer;           /* Puntero de mano obligatoria */
+  transition: color 0.15s ease;
+}
+
+.table-brands__link:hover {
+  color: var(--color-midnight-blue); /* Cambia sutilmente al pasar el mouse si gustas */
+}

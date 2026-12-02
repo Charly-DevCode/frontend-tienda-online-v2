@@ -2,8 +2,12 @@ import type { PropsWithChildren } from 'react';
 import { Navigate } from 'react-router';
 
 import { useAuthStore } from '@/features/auth/store/auth.store';
-import { ROLES, type RoleUser } from '@/features/interfaces/user.base.dto';
 import { useUserRole } from '@/features/hooks/useUserRole';
+
+import { 
+  ROLES, 
+  type RoleUser 
+} from '@/features/interfaces/user.base.dto';
 
 const ADMIN_ROLES = new Set(
   ROLES.filter((role): role is RoleUser => role !== 'client')
@@ -30,8 +34,7 @@ export const ClientRoutes = ({ children }: PropsWithChildren) => {
     return <Navigate to='/auth/login' replace />
   }
 
-  if (role !== 'client') return <Navigate to='/' />;
-  
+  if (role !== 'client') return <Navigate to='/' />;  
   return children;
 }
 
@@ -45,7 +48,6 @@ export const AdminRoutes = ({ children }: PropsWithChildren) => {
     return <Navigate to='/auth/login' replace />
   }
 
-  if (!role || !ADMIN_ROLES.has(role)) return <Navigate to='/' />;
-  
+  if (!role || !ADMIN_ROLES.has(role)) return <Navigate to='/' />;  
   return children;
 }

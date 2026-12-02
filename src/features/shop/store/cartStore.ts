@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { IItemCard } from "@/features/shop/interfaces/items.dto";
+import type { IItemCard } from "@/features/user/checkout/interfaces/items.dto";
 
 interface CartState {
   items: IItemCard[];

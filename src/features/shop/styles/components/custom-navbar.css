@@ -57,14 +57,16 @@
   height: 2.15rem;
   border: none;
   border-radius: 7px;
-  background-color: var(--color-midnight-blue);
-  color: var(--color-porcelain);
+  background-color: var(--color-porcelain);
+  color: var(--color-graphite);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.navbar__search-btn:hover {
-  background-color: var(--color-sapphire);
+.navbar__search-btn:hover,
+.navbar__search-btn:focus-visible {
+  background-color: var(--color-bone-white);
+  color: var(--color-midnight-blue);
 }
 
 .navbar__search-btn:active {
@@ -99,6 +101,65 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.navbar__icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--navbar-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar__icon-btn svg {
+  display: inline-block;
+  font-size: 1.05rem;
+}
+
+.navbar__icon-btn:hover,
+.navbar__icon-btn:focus-visible {
+  background-color: rgba(44, 33, 83, 0.08);
+  color: var(--color-sapphire);
+}
+
+.navbar__icon-btn:active {
+  transform: scale(0.96);
+}
+
+/* Tooltip al pasar el puntero o enfocar con teclado */
+.navbar__icon-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  background-color: var(--color-midnight-blue);
+  color: var(--color-porcelain);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(44, 33, 83, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 50;
+}
+
+.navbar__icon-btn:hover::after,
+.navbar__icon-btn:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* Responsive */

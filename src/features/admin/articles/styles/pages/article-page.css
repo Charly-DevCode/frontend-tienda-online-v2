@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Articles Page Styles (BEM)
+   ========================================================================== */
+
+/* Cabecera: Título a la izquierda, botón de inserción a la derecha */
+.admin-articles__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.admin-articles__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin: 0;
+}

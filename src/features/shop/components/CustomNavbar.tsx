@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 
-import { Button } from '@/shared/components/ui/Button';
+import { useAuthStore } from '@/features/auth/store/auth.store';
+import { useCartStore } from '@/features/shop/store/cartStore';
+
 import { CustomLogo } from '@/shared/components/CustomLogo';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -16,9 +18,6 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 import '@/features/shop/styles/components/custom-navbar.css';
-import { useAuthStore } from '@/features/auth/store/auth.store';
-import { useCartStore } from '@/features/shop/store/cartStore';
-
 
 export const CustomNavbar = () => {
   const [, setSearchParams] = useSearchParams();
@@ -86,77 +85,76 @@ export const CustomNavbar = () => {
           </button>
         </div>
         <div className='navbar__actions'>
-          <Button
-            variant='outline'
-            size='sm'
+          <button
+            type='button'
             onClick={() => navigate('/cart')}
-            className='navbar__cart-btn'
+            className='navbar__icon-btn navbar__cart-btn'
             aria-label='Carrito de compras'
+            data-tooltip='Carrito de compras'
           >
             <FontAwesomeIcon icon={faCartShopping} />
             <span className='navbar__cart-badge'>
               { cartCounter }
             </span>
-          </Button>          
-
+          </button>
           {
             user ? (
               <>
-                <Button
-                  variant='outline'
-                  size='sm'
+                <button
+                  type='button'
                   onClick={logout}
-                  className='navbar__auth-btn'
+                  className='navbar__icon-btn'
+                  aria-label='Cerrar sesión'
+                  data-tooltip='Cerrar sesión'
                 >
                   <FontAwesomeIcon icon={faXmark} />
-                  <span>Cerrar sesión</span>
-                </Button>
+                </button>
 
-                { 
+                {
                   user?.role === 'client' ? (
-                    <Button
-                      variant='outline'
-                      size='sm'
+                    <button
+                      type='button'
                       onClick={() => navigate('/account')}
-                      className='navbar__auth-btn'
+                      className='navbar__icon-btn'
+                      aria-label='Cuenta'
+                      data-tooltip='Cuenta'
                     >
                       <FontAwesomeIcon icon={faCircleUser} />
-                      <span>Cuenta</span>
-                    </Button>
-                  ): (
-                    <Button
-                      variant='outline'  
-                      size='sm'   
-                      onClick={() => navigate('/admin')}                 
-                      className='navbar__auth-btn'
+                    </button>
+                  ) : (
+                    <button
+                      type='button'
+                      onClick={() => navigate('/admin')}
+                      className='navbar__icon-btn'
+                      aria-label='Admin'
+                      data-tooltip='Admin'
                     >
                       <FontAwesomeIcon icon={faUserGear} />
-                      <span>Admin</span>
-                    </Button>
+                    </button>
                   )
                 }
               </>
             ) : (
               <>
-                <Button
-                  variant='outline'
-                  size='sm'
+                <button
+                  type='button'
                   onClick={() => navigate('/auth/register')}
-                  className='navbar__auth-btn'
+                  className='navbar__icon-btn'
+                  aria-label='Registrarse'
+                  data-tooltip='Registrarse'
                 >
                   <FontAwesomeIcon icon={faUserPlus} />
-                  <span>Registrarse</span>
-                </Button>
+                </button>
 
-                <Button
-                  variant='outline'
-                  size='sm'
+                <button
+                  type='button'
                   onClick={() => navigate('/auth/login')}
-                  className='navbar__auth-btn'
+                  className='navbar__icon-btn'
+                  aria-label='Ingresar'
+                  data-tooltip='Ingresar'
                 >
                   <FontAwesomeIcon icon={faRightToBracket} />
-                  <span>Ingresar</span>
-                </Button>
+                </button>
               </>
             )
           }

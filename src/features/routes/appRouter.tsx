@@ -6,7 +6,7 @@ const AuthLayout = lazy(
   () => import('@/features/auth/layout/AuthLayout')
 );
 const ClientLayout = lazy(
-  () => import('@/features/shop/layout/ClientLayout')
+  () => import('@/features/user/layout/ClientLayout')
 );
 const AdminLayout = lazy(
   () => import('@/features/admin/layout/AdminLayout')
@@ -16,15 +16,49 @@ import {
   AdminRoutes, 
   ClientRoutes 
 } from '@/features/routes/ProtectedRoute';
-
-import { HomePage } from '@/features/shop/pages/HomePage';
-import { ArticleDetailPage } from '@/features/shop/pages/ArticleDetailPage';
-import { CartPage } from '@/features/shop/pages/CartPage';
+// public
+import { HomePage } from '@/features/shop/home/pages/HomePage';
+import { ArticleDetailPage } from '@/features/shop/detail/pages/ArticleDetailPage';
+import { CartPage } from '@/features/shop/cart/pages/CartPage';
+// auth
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
-import { AccountPage } from '@/features/shop/pages/AccountPage';
-import { PaymentPage } from '@/features/shop/pages/PaymentPage';
-import { DashboardPage } from '@/features/admin/pages/DashboardPage';
+// user (client account)
+import { AccountPage } from '@/features/user/account/pages/AccountPage';
+import { PaymentPage } from '@/features/user/checkout/pages/PaymentPage';
+import { ShoppingPage } from '@/features/user/shopping/pages/ShoppingPage';
+// admin
+import { DashboardPage } from '@/features/admin/dashboard/pages/DashboardPage';
+import { 
+  AdminArticlesPage 
+} from '@/features/admin/articles/pages/AdminArticlesPage';
+import { 
+  AdminArticlePage 
+} from '@/features/admin/articles/pages/AdminArticlePage';
+import { 
+  AdminInvoicesPage 
+} from '@/features/admin/invoices/pages/AdminInvoicesPage';
+import { 
+  AdminInvoicePage 
+} from '@/features/admin/invoices/pages/AdminInvoicePage';
+import { 
+  AdminCategoriesPage 
+} from '@/features/admin/categories/pages/AdminCategoriesPage';
+import { 
+  AdminCategoryPage 
+} from '@/features/admin/categories/pages/AdminCategoryPage';
+import { 
+  AdminBrandsPage 
+} from '@/features/admin/brands/pages/AdminBrandsPage';
+import { 
+  AdminBrandPage 
+} from '@/features/admin/brands/pages/AdminBrandPage';
+import { 
+  AdminUsersPage 
+} from '@/features/admin/users/pages/AdminUsersPage';
+import { 
+  AdminUserPage 
+} from '@/features/admin/users/pages/AdminUserPage';
 
 
 export const appRouter = createBrowserRouter([
@@ -86,6 +120,11 @@ export const appRouter = createBrowserRouter([
       {
         path: 'payment',
         element: <PaymentPage />
+      },
+
+      {
+        path: 'shopping',
+        element: <ShoppingPage />
       }
     ]
   },
@@ -101,7 +140,57 @@ export const appRouter = createBrowserRouter([
       {
         index: true,        
         element: <DashboardPage />
-      }
+      },
+
+      {
+        path: 'articles',
+        element: <AdminArticlesPage />
+      },
+
+      {
+        path: 'articles/:id',
+        element: <AdminArticlePage />,
+      },
+
+      {
+        path: 'invoices',
+        element: <AdminInvoicesPage />
+      },
+
+      {
+        path: 'invoices/:id',
+        element: <AdminInvoicePage />,
+      },
+
+      {
+        path: 'categories',
+        element: <AdminCategoriesPage />
+      },
+
+      {
+        path: 'categories/:id',
+        element: <AdminCategoryPage />,
+      },
+
+      {
+        path: 'brands',
+        element: <AdminBrandsPage />
+      },
+
+      {
+        path: 'brands/:id',
+        element: <AdminBrandPage />,
+      },
+
+      {
+        path: 'users',
+        element: <AdminUsersPage />
+      },
+
+      {
+        path: 'users/:id',
+        element: <AdminUserPage />,
+      },
     ]
   },
 
