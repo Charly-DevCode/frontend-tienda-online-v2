@@ -1,18 +1,10 @@
-import { api } from '@/shared/api/api'
+import { api } from '@/shared/api/api';
 
 import type { 
-  ICategoryPaginationResponse 
-} from '@/features/admin/interfaces/categories.dto'
+  ICategoryPaginationResponse, 
+  ICategoryQueryParams  
+} from '@/features/admin/interfaces/categories.dto';
 
-
-export interface ICategoryQueryParams {
-  page_size?: number;
-  page?: number;
-  id?: number;
-  name?: string;
-  sort_by?: 'id' | 'name',  
-  sort_order?: 'asc' | 'desc',
-}
 
 export const getCategoryPaginatedAction = async(
   params: ICategoryQueryParams
@@ -21,6 +13,8 @@ export const getCategoryPaginatedAction = async(
     const { data } = await api.get<ICategoryPaginationResponse>(
       '/admin/categories', {
     params: {
+      page: params.page,
+      page_size: params.page_size,
       id: params.id,
       name: params.name,
       sort_by: params.sort_by,

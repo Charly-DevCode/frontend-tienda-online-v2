@@ -1,4 +1,7 @@
+import type { IQueryParams } from "@/features/interfaces/query.params";
+
 export interface ICategoryCreate {
+  id?: number;
   name: string;
 }
 
@@ -15,4 +18,12 @@ export interface ICategoryPaginationResponse {
   page: number;
   page_size: number;
   categories: ICategoryResponse[];
+}
+
+export type CategorySortField = 'id' | 'name';
+
+export interface ICategoryQueryParams extends IQueryParams {  
+  id?: number;
+  name?: string;
+  sort_by?: CategorySortField,    
 }

@@ -18,17 +18,30 @@ import {
 } from '@/features/routes/ProtectedRoute';
 // public
 import { HomePage } from '@/features/shop/home/pages/HomePage';
-import { ArticleDetailPage } from '@/features/shop/detail/pages/ArticleDetailPage';
+import { 
+  ArticleDetailPage 
+} from '@/features/shop/detail/pages/ArticleDetailPage';
 import { CartPage } from '@/features/shop/cart/pages/CartPage';
+
 // auth
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
+
 // user (client account)
-import { AccountPage } from '@/features/user/account/pages/AccountPage';
-import { PaymentPage } from '@/features/user/checkout/pages/PaymentPage';
-import { ShoppingPage } from '@/features/user/shopping/pages/ShoppingPage';
+import { 
+  AccountPage 
+} from '@/features/user/account/pages/AccountPage';
+import { 
+  PaymentPage 
+} from '@/features/user/checkout/pages/PaymentPage';
+import { 
+  ShoppingPage 
+} from '@/features/user/shopping/pages/ShoppingPage';
+
 // admin
-import { DashboardPage } from '@/features/admin/dashboard/pages/DashboardPage';
+import { 
+  DashboardPage 
+} from '@/features/admin/dashboard/pages/DashboardPage';
 import { 
   AdminArticlesPage 
 } from '@/features/admin/articles/pages/AdminArticlesPage';
@@ -45,14 +58,8 @@ import {
   AdminCategoriesPage 
 } from '@/features/admin/categories/pages/AdminCategoriesPage';
 import { 
-  AdminCategoryPage 
-} from '@/features/admin/categories/pages/AdminCategoryPage';
-import { 
   AdminBrandsPage 
 } from '@/features/admin/brands/pages/AdminBrandsPage';
-import { 
-  AdminBrandPage 
-} from '@/features/admin/brands/pages/AdminBrandPage';
 import { 
   AdminUsersPage 
 } from '@/features/admin/users/pages/AdminUsersPage';
@@ -142,51 +149,43 @@ export const appRouter = createBrowserRouter([
         element: <DashboardPage />
       },
 
+      // articles
       {
         path: 'articles',
         element: <AdminArticlesPage />
       },
-
       {
         path: 'articles/:id',
         element: <AdminArticlePage />,
       },
 
+      // invoices
       {
         path: 'invoices',
         element: <AdminInvoicesPage />
       },
-
       {
         path: 'invoices/:id',
         element: <AdminInvoicePage />,
       },
 
+      // categories
       {
         path: 'categories',
         element: <AdminCategoriesPage />
       },
 
-      {
-        path: 'categories/:id',
-        element: <AdminCategoryPage />,
-      },
-
+      // brands
       {
         path: 'brands',
         element: <AdminBrandsPage />
       },
 
-      {
-        path: 'brands/:id',
-        element: <AdminBrandPage />,
-      },
-
+      // users
       {
         path: 'users',
         element: <AdminUsersPage />
       },
-
       {
         path: 'users/:id',
         element: <AdminUserPage />,

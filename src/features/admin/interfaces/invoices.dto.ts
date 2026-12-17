@@ -13,7 +13,7 @@ export interface IUpdateInvoiceStatus {
 
 export interface IInvoiceResponse {
   id: number; // entero
-  invoiceNumber: string;
+  invoice_number: string;
   date: string;
   status: InvoiceStatus;
   fullName: string;
@@ -25,6 +25,6 @@ export interface IInvoicePaginationResponse {
   pages: number;  // entero
   offset: number;  // entero
   page: number;  // entero
-  pageSize: number;  // entero
+  page_size: number;  // entero
   invoices: IInvoiceResponse[];
 }

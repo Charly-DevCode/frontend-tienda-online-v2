@@ -2,11 +2,12 @@ import { api } from '@/shared/api/api';
 
 import type { 
   ICategoryQueryParams 
-} from '@/features/admin/categories/actions/get-category-paginated.action';
+} from '@/features/admin/interfaces/categories.dto';
 
 import type { 
   IBrandPaginationResponse
 } from '@/features/admin/interfaces/brands.dto';
+
 
 
 export const getBrandPaginatedAction = async(
@@ -16,6 +17,8 @@ export const getBrandPaginatedAction = async(
     const { data } = await api.get<IBrandPaginationResponse>(
       '/admin/brands', {
       params: {
+        page: params.page,
+        page_size: params.page_size,
         id: params.id,
         name: params.name,
         sort_by: params.sort_by,

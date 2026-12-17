@@ -1,8 +1,12 @@
 import { useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useNavigate } from 'react-router';
 
 import { useAuthStore } from '@/features/auth/store/auth.store';
 import { useCartStore } from '@/features/shop/store/cartStore';
+
+import { 
+  useArticleQueryParams 
+} from '@/features/hooks/useArticleQueryParams';
 
 import { CustomLogo } from '@/shared/components/CustomLogo';
 
@@ -19,8 +23,9 @@ import {
 
 import '@/features/shop/styles/components/custom-navbar.css';
 
+
 export const CustomNavbar = () => {
-  const [, setSearchParams] = useSearchParams();
+  const { handleChangeTitle } = useArticleQueryParams(6, 'query');
 
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
@@ -49,17 +54,12 @@ export const CustomNavbar = () => {
   const handleSearch = (query: string | undefined) => {
     const trimmed = query?.trim() ?? '';
 
-    setSearchParams((prev) => {
-      const newParams = new URLSearchParams(prev);
+    if (!trimmed || trimmed === 'none' || trimmed.length < 2) {
+      handleChangeTitle('');
+      return;
+    }
 
-      if (!trimmed || trimmed === 'none' || trimmed.length < 2) {
-        newParams.delete('query');
-      } else {
-        // Como ya filtramos el undefined, TypeScript sabe que 'title' es un string puro
-        newParams.set('query', trimmed);
-      }
-      return newParams;
-    })
+    handleChangeTitle(trimmed);
   }
 
   return (
