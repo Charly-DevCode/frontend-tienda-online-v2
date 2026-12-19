@@ -1,5 +1,4 @@
-/* BLOQUE PRINCIPAL */
-.table-brands {
+.admin-table {
   width: 100%;
   overflow-x: auto;
   background-color: var(--bg-card);
@@ -9,7 +8,7 @@
   margin-top: 1.5rem;
 }
 
-.table-brands__table {
+.admin-table__grid {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
@@ -17,13 +16,12 @@
   color: var(--text-main);
 }
 
-/* ELEMENTOS */
-.table-brands__header {
+.admin-table__header {
   background-color: var(--bg-main);
   border-bottom: 2px solid var(--color-border);
 }
 
-.table-brands__th {
+.admin-table__th {
   padding: 14px 16px;
   font-weight: 600;
   color: var(--text-title);
@@ -32,21 +30,47 @@
   letter-spacing: 0.05em;
 }
 
-.table-brands__row {
+.admin-table__row {
   transition: background-color 0.15s ease-in-out;
 }
 
-.table-brands__row:hover {
+.admin-table__row:hover {
   background-color: rgba(168, 196, 236, 0.1);
 }
 
-.table-brands__cell {
+.admin-table__cell {
   padding: 12px 16px;
   border-bottom: 1px solid var(--color-border);
   vertical-align: middle;
 }
 
-.table-brands__action-btn {
+.admin-table__img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background-color: var(--bg-main);
+}
+
+.admin-table__link {
+  --admin-link-color: var(--text-title);
+  color: var(--admin-link-color);
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.admin-table__link:hover {
+  color: var(--color-midnight-blue);
+}
+
+.admin-table__link--accent {
+  --admin-link-color: var(--link-text);
+}
+
+.admin-table__action-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -61,17 +85,30 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.table-brands__action-btn:hover:not(:disabled) {
+.admin-table__action-btn:hover:not(:disabled) {
   background-color: rgba(217, 68, 69, 0.12);
   color: var(--color-terracotta-dark);
 }
 
-.table-brands__action-btn:focus-visible {
+.admin-table__action-btn:focus-visible {
   outline: 2px solid var(--color-terracotta);
   outline-offset: 2px;
 }
 
-.table-brands__action-btn:disabled {
+.admin-table__action-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.admin-table__action-btn--edit {
+  color: var(--text-title);
+}
+
+.admin-table__action-btn--edit:hover:not(:disabled) {
+  background-color: rgba(168, 196, 236, 0.16);
+  color: var(--color-midnight-blue);
+}
+
+.admin-table__action-btn--edit:focus-visible {
+  outline-color: var(--color-midnight-blue);
 }

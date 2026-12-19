@@ -16,7 +16,7 @@ export interface IInvoiceResponse {
   invoice_number: string;
   date: string;
   status: InvoiceStatus;
-  fullName: string;
+  fullname: string;
   total: number; // Decimal
 }
 
@@ -27,4 +27,12 @@ export interface IInvoicePaginationResponse {
   page: number;  // entero
   page_size: number;  // entero
   invoices: IInvoiceResponse[];
+}
+
+export const getInvoiceStatus = (
+  state: string | null | undefined
+): InvoiceStatus | undefined => {
+  if(!state) return;  
+
+  return INVOICE_STATUSES.find((status) => status===state);
 }

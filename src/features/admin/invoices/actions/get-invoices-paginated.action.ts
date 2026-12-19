@@ -1,29 +1,13 @@
 import { api } from '@/shared/api/api';
 
 import type { 
-  IInvoicePaginationResponse,
-  InvoiceStatus 
+  IInvoicePaginationResponse  
 } from '@/features/admin/interfaces/invoices.dto';
 
+import type { 
+  InvoiceQueryParams 
+} from '@/features/interfaces/invoices.query.params';
 
-export const INVOICE_SORTER = [
-  'id',
-  'number',
-  'fullname',
-  'total'
-] as const;
-
-export type InvoiceSort = typeof INVOICE_SORTER[number];
-
-export interface InvoiceQueryParams {
-  page_size?: number;
-  page?: number;
-  status?: InvoiceStatus;
-  client_id?: number;
-  full_name?: string;
-  sort_by?: InvoiceSort;
-  sort_order?: 'asc' | 'desc';
-}
 
 export const getInvoicesPaginatedAction = async(
   params: InvoiceQueryParams

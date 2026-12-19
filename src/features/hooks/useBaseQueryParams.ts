@@ -34,7 +34,7 @@ export const useBaseQueryParams = (defaultPageSize = 6) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
 
-      if (!sort || sort === 'asc') {
+      if (!sort || sort==='asc') {
         next.delete('sort_order');
       } else {
         next.set('sort_order', sort);
@@ -49,7 +49,7 @@ export const useBaseQueryParams = (defaultPageSize = 6) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
 
-      if (!field || field === 'none') {
+      if (!field || field==='none') {
         next.delete('sort_by');
         next.delete('sort_order');
       } else {

@@ -23,7 +23,7 @@ import { Button } from '@/shared/components/ui/Button';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 
-import '@/features/admin/articles/styles/pages/articles-page.css';
+import '@/features/admin/styles/components/admin-page-header.css';
 
 
 export const AdminArticlesPage = () => {
@@ -55,13 +55,13 @@ export const AdminArticlesPage = () => {
         onSortOrderChange={handleOrderChange}
       />
 
-      <div className='admin-articles__header'>
-        <h1 className='admin-articles__title'>Gestión de Artículos</h1>
+      <div className='admin-page__header'>
+        <h1 className='admin-page__title'>Gestión de Artículos</h1>
 
         <Button
           variant='secondary'
           onClick={() => navigate('/admin/articles/insert')}
-          className='admin-articles__insert'
+          className='admin-page__insert'
         >
           <FontAwesomeIcon icon={faPlus} />
           <span>Nuevo</span>

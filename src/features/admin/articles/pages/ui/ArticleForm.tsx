@@ -1,11 +1,11 @@
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
-import { 
-  CustomTitle 
+import {
+  CustomTitle
 } from '@/shared/components/CustomTitle';
-import { 
-  ComboBrands 
+import {
+  ComboBrands
 } from '@/features/admin/brands/components/ComboBrands';
 import {
   ComboCategories
@@ -16,19 +16,18 @@ import {
 import {
   ComboBoxUnits
 } from '@/features/admin/articles/components/ComboBoxUnits';
-import { 
-  FormActions 
+import {
+  FormActions
 } from '@/features/admin/components/FormActions';
 
 import type {
   IArticleResponse
 } from '@/features/admin/interfaces/articles.dto';
-import type { 
-  ArticleFormValues 
+import type {
+  ArticleFormValues
 } from '@/features/admin/articles/interfaces/article-form-value';
 
-import '@/features/admin/articles/styles/components/article-form.css';
-
+import '@/features/admin/styles/components/admin-form.css';
 
 interface ArticleFormProps {
   title: string;
@@ -60,70 +59,68 @@ export const ArticleForm = ({
   const navigate = useNavigate();
 
   return (
-    <div className='article-page-layout'>
-      <form className='form-article' onSubmit={handleSubmit(
-        onSubmit,
-        (errors) => {          
-          console.log("⚠️ El formulario tiene errores de validación:", errors);
-        }
-      )}
+    <div className="admin-form-layout admin-form-layout--split">
+      <form
+        className="admin-form"
+        onSubmit={handleSubmit(
+          onSubmit,
+          (errors) => {
+            console.log("⚠️ El formulario tiene errores de validación:", errors);
+          }
+        )}
       >
-
-        {/* Bloque principal con su contenedor como elemento */}
         <CustomTitle title={title} subtitle={subtitle} />
 
-        <div className='form-article__container'>
-
-          {/* Sección de información como elemento */}
-          <div className='form-article__info'>
-            <h2 className='form-article__info-title'>
+        <div className="admin-form__container">
+          <div className="admin-form__info">
+            <h2 className="admin-form__info-title">
               Información del artículo
             </h2>
           </div>
 
-          {/* Contenido principal como elemento */}
-          <div className='form-article__content'>
-            <div className='form-article__field'>
-              <label className='form-article__label'>Title</label>
+          <div className="admin-form__content">
+            <div className="admin-form__field">
+              <label className="admin-form__label">Title</label>
               <input
-                type='text'
-                className='form-article__input'
+                type="text"
+                className="admin-form__input"
                 {...register('title', {
                   required: isInsert
                 })}
               />
               {errors.title && (
-                <p className='form-article__error'>
+                <p className="admin-form__error">
                   Title is required
                 </p>
               )}
             </div>
 
-            <div className='form-article__field'>
-              <label className='form-article__label'>Units</label>
+            <div className="admin-form__field">
+              <label className="admin-form__label">Units</label>
               <Controller
-                name='units_type'
+                name="units_type"
                 control={control}
                 rules={{ required: 'Units is required' }}
                 render={({ field }) => (
                   <ComboBoxUnits
                     value={field.value}
                     onChange={field.onChange}
+                    className="form-combobox"
                   />
                 )}
               />
               {errors.units_type && (
-                <p className='form-article__error'>
+                <p className="admin-form__error">
                   {String(errors.units_type.message)}
                 </p>
               )}
             </div>
 
-            <div className='form-article__field'>
-              <label className='form-article__label'>Price</label>
+            <div className="admin-form__field">
+              <label className="admin-form__label">Price</label>
               <input
-                type='number'
-                className='form-article__input'
+                type="number"
+                className="admin-form__input"
                 {...register('price', {
                   required: isInsert,
                   min: isInsert ? {
@@ -133,17 +130,17 @@ export const ArticleForm = ({
                 })}
               />
               {errors.price && (
-                <p className='form-article__error'>
+                <p className="admin-form__error">
                   {String(errors.price.message)}
                 </p>
               )}
             </div>
 
-            <div className='form-article__field'>
-              <label className='form-article__label'>Cost</label>
+            <div className="admin-form__field">
+              <label className="admin-form__label">Cost</label>
               <input
-                type='number'
-                className='form-article__input'
+                type="number"
+                className="admin-form__input"
                 {...register('cost', {
                   required: isInsert,
                   min: isInsert ? {
@@ -153,7 +150,7 @@ export const ArticleForm = ({
                 })}
               />
               {errors.cost && (
-                <p className='form-article__error'>
+                <p className="admin-form__error">
                   {String(errors.cost.message)}
                 </p>
               )}
@@ -162,11 +159,11 @@ export const ArticleForm = ({
             {/* INICIO DEL TERNARIO (Insert vs Update para Quantity, Brand y Category) */}
             {isInsert ? (
               <>
-                <div className='form-article__field'>
-                  <label className='form-article__label'>Quantity</label>
+                <div className="admin-form__field">
+                  <label className="admin-form__label">Quantity</label>
                   <input
-                    type='number'
-                    className='form-article__input'
+                    type="number"
+                    className="admin-form__input"
                     {...register('stock', {
                       required: isInsert,
                       min: {
@@ -176,49 +173,49 @@ export const ArticleForm = ({
                     })}
                   />
                   {errors.stock && (
-                    <p className='form-article__error'>
+                    <p className="admin-form__error">
                       {String(errors.stock.message)}
                     </p>
                   )}
                 </div>
 
-                <div className='form-article__field'>
-                  <label className='form-article__label'>Brand</label>
+                <div className="admin-form__field">
+                  <label className="admin-form__label">Brand</label>
                   <Controller
-                    name='brand_id'
+                    name="brand_id"
                     control={control}
                     rules={{ required: 'Brand is required' }}
                     render={({ field }) => (
                       <ComboBrands
                         value={field.value}
                         onChange={field.onChange}
-                        valueKey='id'
+                        valueKey="id"
                       />
                     )}
                   />
                   {errors.brand_id && (
-                    <p className='form-article__error'>
+                    <p className="admin-form__error">
                       {String(errors.brand_id.message)}
                     </p>
                   )}
                 </div>
 
-                <div className='form-article__field'>
-                  <label className='form-article__label'>Category</label>
+                <div className="admin-form__field">
+                  <label className="admin-form__label">Category</label>
                   <Controller
-                    name='category_id'
+                    name="category_id"
                     control={control}
                     rules={{ required: 'category is required' }}
                     render={({ field }) => (
                       <ComboCategories
                         value={field.value}
                         onChange={field.onChange}
-                        valueKey='id'
+                        valueKey="id"
                       />
                     )}
                   />
                   {errors.category_id && (
-                    <p className='form-article__error'>
+                    <p className="admin-form__error">
                       {String(errors.category_id.message)}
                     </p>
                   )}
@@ -226,23 +223,23 @@ export const ArticleForm = ({
               </>
             ) : (
               <>
-                <div className='form-article__field'>
-                  <label className='form-article__label'>Category</label>
-                  <p className='form-article__static-value'>
+                <div className="admin-form__field">
+                  <label className="admin-form__label">Category</label>
+                  <p className="admin-form__static-value">
                     {article.category_name || 'N/A'}
                   </p>
                 </div>
 
-                <div className='form-article__field'>
-                  <label className='form-article__label'>Brand</label>
-                  <p className='form-article__static-value'>
+                <div className="admin-form__field">
+                  <label className="admin-form__label">Brand</label>
+                  <p className="admin-form__static-value">
                     {article.brand_name || 'N/A'}
                   </p>
                 </div>
 
-                <div className='form-article__field'>
-                  <label className='form-article__label'>Quantity</label>
-                  <p className='form-article__static-value'>
+                <div className="admin-form__field">
+                  <label className="admin-form__label">Quantity</label>
+                  <p className="admin-form__static-value">
                     {article.stock} {article.units_type}
                   </p>
                 </div>
@@ -250,16 +247,14 @@ export const ArticleForm = ({
             )}
             {/* FIN DEL TERNARIO */}
 
-            <div className='form-article__field'>
-              <label className='form-article__label'>Detail</label>
+            <div className="admin-form__field">
+              <label className="admin-form__label">Detail</label>
               <textarea
-                className='form-article__textarea'
+                className="admin-form__textarea"
                 {...register('detail')}
-              >
-              </textarea>
+              />
             </div>
 
-            {/* Contenedor de botones como elemento */}
             <FormActions
               onCancel={() => navigate('/admin/articles')}
             />
@@ -267,22 +262,14 @@ export const ArticleForm = ({
         </div>
       </form>
 
-      {/* Columna derecha con el componente de imagen */}
-      <div className='form-article__column-image'>
+      <aside className="admin-form__aside admin-form__aside--sticky">
         <SingleImageUploader
           setValue={setValue}
-          name='image'
-          label='Imagen del artículo'
+          name="image"
+          label="Imagen del artículo"
           currentImage={article.image}
         />
-
-        {/* <MultipleImageUploader
-          setValue={setValue}
-          name='images'                         // Propiedad de tipo array en tu DTO (ej: string[] o File[])
-          label='Galería de imágenes'           // Etiqueta visual (opcional)
-          currentImages={article.images}        // Arreglo de URLs actuales si estás editando
-        /> */}
-      </div>
+      </aside>
     </div>
   );
 };

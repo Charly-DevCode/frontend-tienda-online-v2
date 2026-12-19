@@ -31,8 +31,7 @@ export const useArticleById = (id?: string) => {
   // Todo: mutación (transformacion de la data del article)
   const mutation = useMutation({
     mutationFn: createUpdateArticleAction,
-    onSuccess: (article: IArticleResponse) => {
-      console.log('RESPUESTA DEL BACKEND:', article);
+    onSuccess: (article: IArticleResponse) => {      
 
       // invalida el cache
       queryClient.invalidateQueries({ queryKey: ['admin-articles'] });

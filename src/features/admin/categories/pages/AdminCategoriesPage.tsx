@@ -24,7 +24,7 @@ import type {
   ICategoryResponse
 } from '@/features/admin/interfaces/categories.dto';
 
-import '@/features/admin/categories/styles/pages/categories-page.css';
+import '@/features/admin/styles/components/admin-page-header.css';
 
 const EMPTY_CATEGORY: Partial<ICategoryCreate> = {
   id: undefined,
@@ -95,8 +95,8 @@ export const AdminCategoriesPage = () => {
         onSortOrderChange={handleOrderChange}
       />
 
-      <div className='admin-categories__header'>
-        <h1 className='admin-categories__title'>Gestión de Marcas</h1>
+      <div className='admin-page__header'>
+        <h1 className='admin-page__title'>Gestión de Marcas</h1>
 
         <CategoryForm
           key={selectedCategory.id ?? undefined}

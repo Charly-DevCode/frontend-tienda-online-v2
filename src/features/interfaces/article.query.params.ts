@@ -1,4 +1,4 @@
-import type { IQueryParams } from "./query.params";
+import type { IQueryParams } from "@/features/interfaces/query.params";
 
 export type StatusArticle =
   | 'available'

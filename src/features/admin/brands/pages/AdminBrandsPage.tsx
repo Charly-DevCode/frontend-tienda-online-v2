@@ -26,7 +26,8 @@ import type {
   IBrandResponse,
 } from '@/features/admin/interfaces/brands.dto';
 
-import '@/features/admin/brands/styles/pages/brands-page.css';
+import '@/features/admin/styles/components/admin-page-header.css';
+
 
 const EMPTY_BRAND: Partial<IBrandCreate> = {
   id: undefined,
@@ -97,8 +98,8 @@ export const AdminBrandsPage = () => {
         onSortOrderChange={handleOrderChange}
       />
       
-      <div className='admin-brands__header'>
-        <h1 className='admin-brands__title'>Gestión de Marcas</h1>
+      <div className='admin-page__header'>
+        <h1 className='admin-page__title'>Gestión de Marcas</h1>
 
         <BrandForm
           key={selectedBrand.id ?? undefined}

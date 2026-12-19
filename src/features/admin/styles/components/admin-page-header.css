@@ -1,0 +1,25 @@
+.admin-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.admin-page__header--with-form {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-page__header--with-form form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-page__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin: 0;
+}

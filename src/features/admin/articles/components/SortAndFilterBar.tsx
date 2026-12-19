@@ -14,7 +14,7 @@ import {
   ComboSortOrderBy 
 } from '@/features/admin/components/ComboSortOrderBy';
 
-import '@/features/admin/articles/styles/components/sort-filter-bar.css';
+import '@/features/admin/articles/styles/sort-filter-bar.css';
 
 
 interface SortAndFilterBarProps {

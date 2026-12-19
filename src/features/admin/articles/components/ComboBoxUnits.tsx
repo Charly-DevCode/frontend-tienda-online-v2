@@ -1,35 +1,35 @@
-import { 
-  Units, 
-  type UnitsType 
+import {
+  Units,
+  type UnitsType
 } from '@/features/interfaces/article.base.dto';
 
 import { capitalize } from '@/shared/utils/capitalize-formatter';
 
 interface ComboBoxUnitsProps {
-  value: UnitsType;  
+  value: UnitsType;
   onChange: (value: UnitsType) => void;
+  className?: string;
 }
 
-export const ComboBoxUnits = ({ 
-  value,   
-  onChange 
+export const ComboBoxUnits = ({
+  value,
+  onChange,
+  className = ''
 }: ComboBoxUnitsProps) => {
   return (
-    <select 
-      className='form-article__input'
-      value={ value }
-      onChange={ (e) => onChange(e.target.value as UnitsType) }
-    >      
-      {
-        Units.map((unit) => (
-          <option 
-            key={ unit } 
-            value={ unit }
-          >
-            { capitalize(unit) }
-          </option>
-        ))
-      }
+    <select
+      className={`admin-form__input ${className}`.trim()}
+      value={value}
+      onChange={(e) => onChange(e.target.value as UnitsType)}
+    >
+      {Units.map((unit) => (
+        <option
+          key={unit}
+          value={unit}
+        >
+          {capitalize(unit)}
+        </option>
+      ))}
     </select>
-  )
-}
+  );
+};

@@ -1,47 +1,47 @@
-import type { 
-  IBrandResponse 
+import type {
+  IBrandResponse
 } from '@/features/admin/interfaces/brands.dto';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 
-import '@/features/admin/brands/styles/components/table-brands.css';
+import '@/features/admin/styles/components/admin-data-table.css';
 
 interface TableBrandsProps {
   data: IBrandResponse[];
   onDelete: (brand: IBrandResponse) => void;
   // opcional si querés seleccionar la fila al hacer clic en ella
-  onRowClick?: (brand: IBrandResponse) => void; 
+  onRowClick?: (brand: IBrandResponse) => void;
 }
 
 export const TableBrands = ({ data, onDelete, onRowClick }: TableBrandsProps) => {
   return (
-    <div className='table-brands'>
-      <table className='table-brands__table'>
-        <thead className='table-brands__header'>
-          <tr className='table-brands__row'>
-            <th className='table-brands__th'>ID</th>
-            <th className='table-brands__th'>BRAND</th>
-            <th className='table-brands__th'>SLUG</th>
-            <th className='table-brands__th'>ACTIONS</th>
+    <div className="admin-table">
+      <table className="admin-table__grid">
+        <thead className="admin-table__header">
+          <tr className="admin-table__row">
+            <th className="admin-table__th">ID</th>
+            <th className="admin-table__th">BRAND</th>
+            <th className="admin-table__th">SLUG</th>
+            <th className="admin-table__th">ACTIONS</th>
           </tr>
         </thead>
-        <tbody className='table-brands__body'>
+        <tbody>
           {data.map((brand) => (
             <tr
-              className='table-brands__row'
+              className="admin-table__row"
               key={brand.id}
               onClick={onRowClick ? () => onRowClick(brand) : undefined}
             >
-              <td className='table-brands__cell'>{brand.id}</td>
-              <td className='table-brands__cell'>{brand.name}</td>
-              <td className='table-brands__cell'>{brand.slug}</td>
-              <td className='table-brands__cell'>
+              <td className="admin-table__cell">{brand.id}</td>
+              <td className="admin-table__cell">{brand.name}</td>
+              <td className="admin-table__cell">{brand.slug}</td>
+              <td className="admin-table__cell">
                 <button
-                  type='button'
-                  className='table-brands__action-btn'
+                  type="button"
+                  className="admin-table__action-btn"
                   aria-label={`Eliminar marca ${brand.name}`}
-                  title='Eliminar'
+                  title="Eliminar"
                   onClick={(e) => {
                     e.stopPropagation(); // evita que al tocar "Eliminar" también se dispare onRowClick de la fila
                     onDelete(brand);
